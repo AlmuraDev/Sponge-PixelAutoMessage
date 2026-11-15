@@ -1,0 +1,37 @@
+{
+    "loader": {
+        "name": "java_plain",
+        "version": "1.0"
+    },
+    "license": "GPL-3.0",
+    "global": {
+        "version": "${version}",
+        "links": {
+            "homepage": "https://github.com/AlmuraDev/Sponge-PixelAutoMessage",
+            "source": "https://github.com/AlmuraDev/Sponge-PixelAutoMessage",
+            "issues": "https://github.com/AlmuraDev/Sponge-PixelAutoMessage/issues"
+        },
+        "contributors": [
+            {
+                "name": "FabioZumbi12",
+                "description": "Author"
+            }
+        ],
+        "dependencies": [
+            {
+                "id": "spongeapi",
+                "version": "${sponge_api_version}",
+                "load-order": "AFTER",
+                "optional": false
+            }
+        ]
+    },
+    "plugins": [
+        {
+            "id": "pixelautomessages",
+            "name": "PixelAutoMessages",
+            "entrypoint": "br.net.fabiozumbi12.PixelAutoMessages.PixelAutoMessages",
+            "description": "A plugin to send automatic and scheduled messages to chat."
+        }
+    ]
+}

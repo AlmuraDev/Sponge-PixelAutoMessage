@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+}
+
+base {
+    archivesName = 'PixelAutoMessages'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Sponge'
+        url = uri('https://repo.spongepowered.org/repository/maven-public/')
+        content {
+            includeGroup('org.spongepowered')
+        }
+    }
+}
+
+dependencies {
+    // SpongeNeo brings SpongeAPI (with Adventure, Configurate, Guice and Log4j) at run time
+    compileOnly("org.spongepowered:spongeapi:${sponge_api_version}")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = java_version as int
+}
+
+def pluginProps = [
+        'version'           : project.version,
+        'sponge_api_version': sponge_api_version.replace('-SNAPSHOT', '')
+]
+
+processResources {
+    inputs.properties(pluginProps)
+    filesMatching('META-INF/sponge_plugins.json') {
+        expand(pluginProps)
+    }
+}
+
+jar {
+    manifest {
+        attributes(
+                'Specification-Title': 'PixelAutoMessages',
+                'Implementation-Title': 'PixelAutoMessages',
+                'Implementation-Version': project.version
+        )
+    }
+}

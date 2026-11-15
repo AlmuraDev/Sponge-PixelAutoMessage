@@ -1,2 +1,3 @@
-/target/
-/buildNumber.properties
+/build/
+/.gradle/
+/out/
