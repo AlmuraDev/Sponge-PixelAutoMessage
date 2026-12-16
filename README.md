@@ -2,8 +2,9 @@
 
 PixelAutoMessage sends messages to all players at a configured interval, with hover text and click actions.
 
-This branch (`4.0`) is PixelAutoMessages 2.0 for SpongeNeo (Minecraft 26.3, SpongeAPI 21). The SpongeAPI 7 version
-stays on `master`.
+This branch (`2.1`) is PixelAutoMessages 2.1 for SpongeNeo (Minecraft 26.4, SpongeAPI 22), with the same
+`pixelautomessages.conf` as 2.0. PixelAutoMessages 2.0 for SpongeNeo (Minecraft 26.3, SpongeAPI 21) is on `4.0`, and the
+SpongeAPI 7 version stays on `master`.
 
 Build with JDK 25:
 
